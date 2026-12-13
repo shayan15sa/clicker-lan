@@ -57,7 +57,7 @@ func TestEndToEndDiscoveryAuthAndEvents(t *testing.T) {
 	discardLog := log.New(io.Discard, "", 0)
 
 	srv := server.New(server.Config{
-		ListenAddr:    "127.0.0.1:0",
+		ListenAddr:    "0.0.0.0:0",
 		DiscoveryPort: discPort,
 		Name:          "test-presenter-pc",
 		Secret:        "my-lan-pin-1234",
