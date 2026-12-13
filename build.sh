@@ -3,6 +3,9 @@ set -euo pipefail
 
 OUT_DIR="${OUT_DIR:-dist}"
 LDFLAGS="-s -w"
+if [[ -n "${VERSION:-}" ]]; then
+  LDFLAGS="$LDFLAGS -X main.version=${VERSION#v}"
+fi
 
 mkdir -p "$OUT_DIR"
 
